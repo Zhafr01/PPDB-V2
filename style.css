@@ -1,0 +1,679 @@
+/* style.css - PPDB V.2.0 Modern Styling */
+
+/* --- 1. Basic Reset & Typography --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f9; /* Light background for '2.0' feel */
+    
+    /* Sticky Footer Setup: Part 1 */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Ini memastikan body mengambil setidaknya tinggi penuh layar */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1a237e; /* Deep blue for titles */
+}
+
+h2 {
+    font-size: 2.2em;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+p.subtitle {
+    text-align: center;
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+/* --- 2. Header & Navigation (FIXED & RATA KIRI-KANAN BIRU MUDA) --- */
+header {
+    /* WARNA BACKGROUND BIRU MUDA */
+    background-color: #e3f2fd; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0; 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* KONTEN UTAMA HEADER (LOGO KIRI, NAV KANAN) */
+.header-main.container {
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between; /* LOGO KIRI, NAV KANAN */
+    align-items: center;
+    margin: 0 auto;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.logo-area h1 {
+    font-size: 1.8em;
+    color: #1a237e;
+    margin-bottom: 0;
+}
+
+.logo-area p {
+    font-size: 0.8em;
+    color: #6c757d;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #495057;
+    padding: 10px 15px;
+    display: block;
+    transition: color 0.3s, background-color 0.3s;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    color: #1a237e;
+    background-color: #cfd8dc; /* Hover yang lebih gelap */
+}
+
+.menu-toggle {
+    display: none; 
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #1a237e;
+}
+
+/* --- 3. Hero Section (VIDEO BACKGROUND & RATA TENGAH) --- */
+.hero {
+    /* Hapus background lama/fallback agar video terlihat */
+    background: none; 
+    
+    position: relative; 
+    overflow: hidden; 
+    color: white; 
+    padding: 100px 20px;
+    min-height: 40vh;
+    display: flex;
+    
+    /* RATA TENGAH */
+    justify-content: center; 
+    align-items: center;
+}
+
+.hero.full-height {
+    min-height: 80vh; 
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    /* Tambahkan fallback background ini */
+    background-color: #333; 
+    /* ... kode CSS lainnya ... */
+}
+
+/* Memposisikan Konten Teks di atas Video */
+.hero-content {
+    position: relative;
+    /* Naikkan z-index konten teks JAUH lebih tinggi dari video/overlay */
+    z-index: 30; 
+    color: white; 
+    max-width: 800px;
+    padding-left: 0; 
+    text-align: center; 
+}
+
+.hero-content h1, .hero-content h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    color: white; /* Pastikan teks judul putih */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Tambahkan shadow agar lebih terbaca */
+}
+
+/* Style untuk Video Background (FIX Z-INDEX dan COVER) */
+#hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    /* Z-index harus rendah, agar berada di PALING belakang */
+    z-index: 1; /* Biarkan z-index 1 */
+    transform: translate(-50%, -50%);
+    object-fit: cover; 
+    background-color: transparent; 
+}
+
+/* Style untuk Overlay Gelap (Diatur sangat transparan untuk fix masalah) */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4); /* NAIKKAN OPACITY agar teks lebih jelas */
+    /* Z-index harus di antara video (1) dan teks (30) */
+    z-index: 2; 
+}
+
+/* --- 4. Buttons --- */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary {
+    background-color: #ff9800; /* Orange - attention grabbing */
+    color: white;
+    border: 2px solid #ff9800;
+}
+
+.btn-primary:hover {
+    background-color: #fb8c00;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #1a237e;
+    border: 2px solid #1a237e;
+    padding: 10px 25px;
+}
+
+.btn-secondary:hover {
+    background-color: #1a237e;
+    color: white;
+}
+
+.detail-link {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* --- 5. Jalur Info Section (Menggunakan Grid/Flexbox) --- */
+.info-jalur {
+    background-color: #ffffff;
+    padding: 60px 0;
+}
+
+.jalur-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.jalur-card {
+    background-color: #f0f4f8;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    border-left: 5px solid;
+}
+
+.jalur-card.sd { border-left-color: #4caf50; } 
+.jalur-card.smp { border-left-color: #2196f3; } 
+.jalur-card.sma { border-left-color: #ff9800; } 
+
+.jalur-card h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.jalur-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.jalur-card li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 1.05em;
+}
+
+.jalur-quota {
+    font-weight: 700;
+    color: #d32f2f; /* Highlight quotas */
+}
+
+/* --- 6. Sekolah List Summary --- */
+.sekolah-list {
+    background-color: #e3f2fd; /* Light Blue background */
+}
+
+.sekolah-summary {
+    display: flex;
+    gap: 20px;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.school-count {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 180px;
+}
+
+.school-count h4 {
+    font-size: 1.3em;
+    margin-bottom: 5px;
+}
+
+.school-count p {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #1a237e;
+}
+
+.school-count .max-choice {
+    font-size: 0.9em;
+    color: #d32f2f;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* Penyesuaian Ringkasan Sekolah saat di-filter (untuk Daftar Sekolah) */
+#school-summary {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.school-count {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    background-color: white;
+    border-top: 5px solid #1a237e;
+}
+
+/* Menyembunyikan placeholder card saat semua 3 card ditampilkan di desktop */
+.school-count.placeholder {
+    visibility: hidden; 
+}
+
+
+/* --- 7. Jadwal Timeline --- */
+.jadwal-section {
+    padding: 60px 0;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    list-style: none;
+    padding: 0;
+}
+/* Garis vertikal timeline */
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: #1a237e;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+}
+
+.timeline li {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+}
+
+/* Titik di timeline */
+.timeline li::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -17px;
+    background-color: white;
+    border: 4px solid #ff9800; /* Orange highlight */
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Sisi Kiri */
+.timeline li:nth-child(odd) {
+    left: 0;
+}
+
+/* Sisi Kanan */
+.timeline li:nth-child(even) {
+    left: 50%;
+}
+
+/* Penempatan titik di sisi kanan */
+.timeline li:nth-child(even)::after {
+    left: -16px;
+}
+
+.timeline-content {
+    padding: 20px 30px;
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.timeline li:nth-child(odd) .timeline-content {
+    text-align: right;
+}
+
+
+/* --- 8. Footer (FIXED & RATA KIRI) --- */
+footer {
+    background-color: #1a237e;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+main {
+    flex-grow: 1; /* Sticky Footer Setup: Part 2. Membuat main content mengisi ruang yang tersedia */
+}
+
+footer .container {
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.footer-links a {
+    color: #a0c3ff;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* --- 9. Tambahan CSS untuk Halaman Baru (V.2.0) --- */
+
+/* Style untuk konten halaman umum */
+.page-content {
+    padding: 60px 0;
+    min-height: 70vh; 
+}
+
+/* Style untuk detail sekolah */
+.sekolah-detail {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.sekolah-detail h4 {
+    color: #1a237e;
+    border-bottom: 2px solid #ff9800;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.sekolah-detail ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.sekolah-detail li {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.sekolah-detail a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Form Container Style */
+.form-container {
+    max-width: 600px; /* Lebarkan sedikit form container */
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1a237e; 
+}
+
+.form-container input[type="text"], 
+.form-container input[type="password"],
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-container input:focus, 
+.form-container select:focus {
+    border-color: #ff9800; /* Orange highlight saat focus */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+}
+
+/* Filter Form Styling (Daftar Sekolah) */
+.filter-form {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 25px;
+    background-color: #e3f2fd; 
+    border-radius: 10px;
+    border: 1px dashed #90caf9;
+    /* Lebar penuh untuk form container di Daftar Sekolah */
+    max-width: 100%; 
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start; 
+    align-items: flex-end;
+}
+.filter-group {
+    text-align: left;
+    /* Memberikan 3 unit flex untuk input */
+    flex: 3; 
+    margin-bottom: 0;
+}
+
+/* Tambahkan gaya spesifik untuk tombol di filter controls */
+#btn-cari-sekolah {
+    flex: 1; 
+    width: auto; 
+    padding: 12px 15px;
+    height: 44px; /* Samakan tinggi dengan input/select */
+    margin-bottom: 0; 
+}
+
+/* Gaya untuk Select/Input di dalam filter group */
+.filter-group select, .filter-group input[type="text"] {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+/* Hasil Pencarian Sekolah */
+.school-results-list {
+    list-style: none;
+    padding: 0;
+}
+
+.school-results-list li {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-left: 5px solid #1a237e;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+    font-size: 1.1em;
+}
+
+.jarak-info {
+    font-size: 0.9em;
+    color: #d32f2f;
+    margin-right: auto; 
+    margin-left: 10px;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 0.9em;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+
+/* --- 10. Responsiveness Final --- */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: #ffffff;
+        box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-links.active {
+        display: flex; 
+    }
+
+    .nav-links li {
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid #f4f7f9;
+    }
+
+    .menu-toggle {
+        display: block; 
+    }
+    
+    /* Perbaikan: Header di mobile */
+    header {
+        padding: 0;
+    }
+    header .header-main.container {
+        padding: 10px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2em;
+    }
+
+    .jalur-grid, .sekolah-summary, .filter-controls {
+        flex-direction: column;
+        align-items: stretch; 
+    }
+    
+    .school-count, .jalur-card, .filter-group {
+        min-width: 100%;
+        max-width: 100%;
+    }
+    
+    /* Tombol Cari Sekolah di mobile harus full width */
+    #btn-cari-sekolah {
+        flex: auto;
+        width: 100%; 
+        padding: 12px 30px;
+        margin-top: 10px;
+        height: auto; 
+    }
+
+    /* Timeline Mobile Adjustments */
+    .timeline::after {
+        left: 31px; 
+    }
+
+    .timeline li {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+        left: 0 !important;
+    }
+
+    .timeline li::after {
+        left: 15px;
+        margin-left: 0;
+        top: 25px;
+    }
+    
+    .timeline li:nth-child(even) .timeline-content,
+    .timeline li:nth-child(odd) .timeline-content {
+        text-align: left;
+    }
+    
+    footer .container {
+        flex-direction: column;
+    }
+}
+@media (max-width: 600px) {
+    .school-count.placeholder {
+        display: none; 
+    }
+}

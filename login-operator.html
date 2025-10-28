@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Operator - PPDB V.2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER (Ganti class 'active' ke Login Operator) -->
+    <header>
+        <!-- Kontainer Utama Header: Menyatukan Logo dan Navigasi -->
+        <div class="header-main container">
+            <div class="logo-area"> 
+                <h1><a href="index.html">PPDB V.2.0</a></h1>
+                <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+            </div>
+            
+            <nav>
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="info-jalur.html">Info Jalur</a></li>
+                    <li><a href="daftar-sekolah.html">Daftar Sekolah</a></li>
+                    <li><a href="jadwal.html">Jadwal</a></li>
+                    <li><a href="hasil-seleksi.html">Hasil Seleksi</a></li>
+                    <li><a href="login-operator.html" class="active">Login Operator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Konten Khusus Halaman Login Operator -->
+        <section class="page-content container" style="text-align: center;">
+            <h2>🔐 Login Operator & Admin</h2>
+            <p class="subtitle">Akses khusus untuk verifikasi data, monitoring, dan pengelolaan sistem.</p>
+            
+            <div class="form-container" style="max-width: 450px;">
+                <form onsubmit="handleLogin(event)">
+                    <label for="username">Username / NIP:</label>
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Masukkan Username atau NIP Anda">
+                    
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Masukkan Password">
+
+                    <button type="submit" class="btn-primary" style="width: 100%; border-radius: 6px;">LOGIN KE SISTEM</button>
+                    
+                    <div id="login-message" style="margin-top: 20px; color: #d32f2f; font-weight: 500;"></div>
+
+                    <a href="#" style="display: block; margin-top: 15px;">Lupa Password? Klik di sini</a>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Sama untuk semua halaman) -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const messageDiv = document.getElementById('login-message');
+            
+            // SIMULASI: Logika login sederhana
+            if (username === 'admin') {
+                messageDiv.style.color = '#2e7d32';
+                messageDiv.innerHTML = 'Login Berhasil! Mengalihkan ke Dashboard... (Simulasi)';
+                // Dalam aplikasi nyata, ini akan mengarahkan ke dashboard
+                // window.location.href = 'dashboard.html';
+            } else {
+                messageDiv.style.color = '#d32f2f';
+                messageDiv.innerHTML = 'Username atau Password salah. Silakan coba lagi.';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB V.2.0 - Pendaftaran Peserta Didik Baru [Tahun]</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <!-- Kontainer utama untuk header: Logo Kiri, Navigasi Kanan -->
+        <div class="header-main container">
+            <div class="logo-area">
+                <h1><a href="index.html">PPDB V.2.0</a></h1>
+                <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+            </div>
+            <nav>
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Beranda</a></li>
+                    <li><a href="info-jalur.html">Info Jalur</a></li>
+                    <li><a href="daftar-sekolah.html">Daftar Sekolah</a></li>
+                    <li><a href="jadwal.html">Jadwal</a></li>
+                    <li><a href="hasil-seleksi.html">Hasil Seleksi</a></li>
+                    <li><a href="login-operator.html">Login Operator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bagian Utama/Hero Banner (PURE PEMBUKA, RATA TENGAH) -->
+        <section id="home" class="hero full-height">
+            
+            <!-- OVERLAY (untuk meningkatkan visibilitas teks di atas video) -->
+            <div class="video-overlay"></div>
+
+            <!-- TAG VIDEO (Dengan perbaikan: playsinline dan tag tertutup) -->
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="assets/video/background.webm" type="video/webm"> 
+               Browser Anda tidak mendukung tag video.
+            </video>
+
+            <div class="hero-content">
+                <h2>Selamat Datang di Sistem Pendaftaran Peserta Didik Baru 2024/2025</h2>
+                <p>Akses cepat dan transparan untuk memilih sekolah di wilayah kami.</p>
+                <a href="info-jalur.html" class="btn-primary">MULAI TELUSURI JALUR PENDAFTARAN</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Rata Kiri, menggunakan container untuk penataan letak) -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

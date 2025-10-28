@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Jenjang & Lokasi - PPDB V.2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo-area">
+            <h1><a href="index.html">PPDB V.2.0</a></h1>
+            <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+        </div>
+        <nav>
+            <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="info-jalur.html">Info Jalur</a></li>
+                <li><a href="pilih-lokasi.html" class="active">Daftar Sekolah</a></li> <li><a href="jadwal.html">Jadwal</a></li>
+                <li><a href="hasil-seleksi.html">Hasil Seleksi</a></li>
+                <li><a href="login-operator.html">Login Operator</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-content container" id="pilih-lokasi-form">
+            <h2>🌍 Cari Sekolah Terdekat</h2>
+            <p class="subtitle">Mohon pilih jenjang pendidikan dan izinkan akses lokasi Anda untuk menampilkan sekolah terdekat sesuai zonasi.</p>
+            
+            <div class="form-container">
+                <label for="jenjang-sekolah">Pilih Jenjang Sekolah:</label>
+                <select id="jenjang-sekolah" name="jenjang">
+                    <option value="">-- Pilih Jenjang --</option>
+                    <option value="SD">Sekolah Dasar (SD)</option>
+                    <option value="SMP">Sekolah Menengah Pertama (SMP)</option>
+                    <option value="SMA">Sekolah Menengah Atas (SMA)</option>
+                </select>
+                
+                <button id="btn-cari-lokasi" class="btn-primary">Cari Sekolah Terdekat</button>
+
+                <div id="loading-status" style="display: none; margin-top: 20px; color: #1a237e;">
+                    Mengakses lokasi Anda...
+                </div>
+                
+                <div id="hasil-pencarian" style="margin-top: 40px;">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

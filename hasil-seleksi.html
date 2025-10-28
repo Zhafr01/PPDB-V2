@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Seleksi - PPDB V.2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER (Ganti class 'active' ke Hasil Seleksi) -->
+    <header>
+        <!-- Kontainer Utama Header: Menyatukan Logo dan Navigasi -->
+        <div class="header-main container">
+            <div class="logo-area"> 
+                <h1><a href="index.html">PPDB V.2.0</a></h1>
+                <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+            </div>
+            
+            <nav>
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="info-jalur.html">Info Jalur</a></li>
+                    <li><a href="daftar-sekolah.html">Daftar Sekolah</a></li>
+                    <li><a href="jadwal.html">Jadwal</a></li>
+                    <li><a href="hasil-seleksi.html" class="active">Hasil Seleksi</a></li>
+                    <li><a href="login-operator.html">Login Operator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Konten Khusus Halaman Hasil Seleksi -->
+        <section class="page-content container" style="text-align: center;">
+            <h2>📊 Cek Hasil Seleksi PPDB</h2>
+            <p class="subtitle">Masukkan nomor peserta dan jenjang untuk melihat status penerimaan Anda.</p>
+            
+            <div class="form-container" style="max-width: 500px;">
+                <label for="no-peserta">Nomor Peserta / NISN:</label>
+                <input type="text" id="no-peserta" placeholder="Contoh: 2024001234" required>
+                
+                <label for="jenjang-cek">Jenjang Sekolah:</label>
+                <select id="jenjang-cek" required>
+                    <option value="">-- Pilih Jenjang --</option>
+                    <option value="SD">SD</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMA">SMA</option>
+                </select>
+
+                <label for="jalur-cek">Jalur Pendaftaran:</label>
+                <select id="jalur-cek" required>
+                    <option value="">-- Pilih Jalur --</option>
+                    <option value="Zonasi">Zonasi (70% Kuota)</option>
+                    <option value="Afirmasi">Afirmasi (15% Kuota)</option>
+                    <option value="Mutasi">Mutasi (5% Kuota)</option>
+                    <option value="Prestasi">Prestasi (Sisa Kuota)</option>
+                </select>
+
+                <button class="btn-primary" onclick="checkStatus(event)" style="width: 100%; border-radius: 6px;">CEK STATUS SELEKSI</button>
+                
+                <div id="status-hasil" style="margin-top: 30px; padding: 20px; border-radius: 8px; font-weight: 600; color: #1a237e; background-color: #f0f4f8;">
+                    Masukkan data di atas dan klik "CEK STATUS SELEKSI".
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Sama untuk semua halaman) -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simulasi fungsi Cek Status Seleksi
+        function checkStatus(event) {
+            event.preventDefault();
+            const noPeserta = document.getElementById('no-peserta').value;
+            const jenjang = document.getElementById('jenjang-cek').value;
+            const hasilDiv = document.getElementById('status-hasil');
+
+            if (!noPeserta || !jenjang) {
+                hasilDiv.innerHTML = '<span style="color: #d32f2f;">Harap lengkapi semua kolom.</span>';
+                hasilDiv.style.backgroundColor = '#ffebee';
+                return;
+            }
+
+            // SIMULASI: Hasil acak berdasarkan nomor peserta
+            const isDiterima = parseInt(noPeserta.slice(-1)) % 2 === 0; // Jika digit terakhir genap, diterima
+
+            if (isDiterima) {
+                const schoolName = jenjang === 'SD' ? 'SDN 01 Kota' : (jenjang === 'SMP' ? 'SMPN 1 Kota' : 'SMAN 1 Unggulan');
+                hasilDiv.innerHTML = `
+                    SELAMAT! Anda **DITERIMA** di ${schoolName} (${jenjang}). <br>
+                    Silakan lakukan Daftar Ulang sesuai jadwal.
+                `;
+                hasilDiv.style.backgroundColor = '#e8f5e9';
+                hasilDiv.style.color = '#2e7d32'; // Green
+            } else {
+                hasilDiv.innerHTML = `
+                    Maaf, Anda **BELUM DITERIMA** di sekolah pilihan. <br>
+                    Cek hasil seleksi periode selanjutnya atau hubungi operator.
+                `;
+                hasilDiv.style.backgroundColor = '#fff3e0';
+                hasilDiv.style.color = '#e65100'; // Amber
+            }
+        }
+    </script>
+</body>
+</html>

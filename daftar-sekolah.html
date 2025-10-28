@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Sekolah - PPDB V.2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Gaya tambahan untuk Form Filter Lokasi */
+        .filter-form {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: #e3f2fd; /* Warna latar belakang cerah */
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .filter-controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .filter-group {
+            text-align: left;
+            flex: 1;
+        }
+        .filter-form select, .filter-form input[type="text"] {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            width: 100%;
+            margin-top: 8px;
+        }
+        /* Sembunyikan hasil secara default */
+        #school-details, #school-summary {
+            display: none;
+        }
+        /* ATURAN BARU UNTUK MEMENUHI SEBARIS */
+        /* school-summary adalah container flex */
+        .sekolah-summary {
+            display: flex; /* Ensure it is a flex container */
+            justify-content: center; /* Center items horizontally */
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        /* Style ketika hanya satu kartu (SD) */
+        #school-summary.single-card {
+            max-width: 800px; /* Batasi lebar container di desktop */
+            margin: 0 auto;
+        }
+        #school-summary.single-card .school-count {
+            flex-basis: 100%; /* Membuat kartu tunggal mengambil lebar penuh container */
+            max-width: none; /* Hilangkan batasan max-width individual */
+            min-width: 100%; /* Pastikan mengisi 100% dari container */
+        }
+        /* Akhir ATURAN BARU */
+
+        @media (max-width: 768px) {
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-group {
+                width: 100%;
+            }
+            #btn-cari-sekolah {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Kontainer Utama Header: Menyatukan Logo dan Navigasi -->
+        <div class="header-main container">
+            <div class="logo-area"> 
+                <h1><a href="index.html">PPDB V.2.0</a></h1>
+                <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+            </div>
+            
+            <nav>
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="info-jalur.html">Info Jalur</a></li>
+                    <li><a href="daftar-sekolah.html" class="active">Daftar Sekolah</a></li>
+                    <li><a href="jadwal.html">Jadwal</a></li>
+                    <li><a href="hasil-seleksi.html">Hasil Seleksi</a></li>
+                    <li><a href="login-operator.html">Login Operator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-content container">
+            <h2>🏫 Daftar Sekolah Tersedia</h2>
+            <p class="subtitle">Pilih jenjang dan masukkan lokasi Anda untuk melihat daftar sekolah terdekat sesuai zonasi.</p>
+            
+            <!-- FORMULIR FILTER GABUNGAN -->
+            <div class="filter-form">
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="jenjang-filter">Pilih Jenjang Sekolah:</label>
+                        <select id="jenjang-filter">
+                            <option value="">-- Jenjang --</option>
+                            <option value="SD">Sekolah Dasar (SD)</option>
+                            <option value="SMP">Sekolah Menengah Pertama (SMP)</option>
+                            <option value="SMA">Sekolah Menengah Atas (SMA)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="daerah-filter">Asal Daerah (Kota/Kab.):</label>
+                        <input type="text" id="daerah-filter" placeholder="Contoh: Jakarta Pusat">
+                    </div>
+                    <button id="btn-cari-sekolah" class="btn-primary" style="height: 48px; min-width: 150px;">Cari Sekolah</button>
+                </div>
+            </div>
+            
+            <div id="loading-status" style="display: none; text-align: center; font-weight: 600; color: #ff9800; margin-top: 20px;">
+                <p>Memproses data sekolah terdekat...</p>
+            </div>
+
+            <!-- RINGKASAN SEKOLAH (Diperbarui oleh JS) -->
+            <div id="school-summary">
+                <!-- Kartu Ringkasan akan diisi di sini -->
+            </div>
+
+            <!-- RINCIAN SEKOLAH (Diperbarui oleh JS) -->
+            <div id="school-details" style="margin-top: 40px;">
+                <!-- Rincian sekolah akan diisi di sini -->
+            </div>
+            
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

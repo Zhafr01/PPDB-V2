@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Jalur & Kuota - PPDB V.2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <!-- Kontainer Utama Header: Menyatukan Logo dan Navigasi -->
+        <div class="header-main container">
+            <div class="logo-area"> 
+                <h1><a href="index.html">PPDB V.2.0</a></h1>
+                <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+            </div>
+            
+            <nav>
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="info-jalur.html" class="active">Info Jalur</a></li>
+                    <li><a href="daftar-sekolah.html">Daftar Sekolah</a></li>
+                    <li><a href="jadwal.html">Jadwal</a></li>
+                    <li><a href="hasil-seleksi.html">Hasil Seleksi</a></li>
+                    <li><a href="login-operator.html">Login Operator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-content container">
+            <h2>📝 Kuota dan Jalur Pendaftaran</h2>
+            <p class="subtitle">Rincian kuota **minimal** dan **maksimal** untuk setiap jenjang pendidikan, sesuai peraturan.</p>
+            
+            <div class="jalur-grid">
+                <div class="jalur-card sd">
+                    <h3>SD (Sekolah Dasar)</h3>
+                    <ul>
+                        <li><span class="jalur-name">Zonasi:</span> <span class="jalur-quota">Min. 70%</span></li>
+                        <li><span class="jalur-name">Afirmasi:</span> <span class="jalur-quota">Min. 15%</span></li>
+                        <li><span class="jalur-name">Mutasi:</span> <span class="jalur-quota">Max. 5%</span></li>
+                        <li><span class="jalur-name">Prestasi:</span> <span class="jalur-quota">Sisa Kuota</span></li>
+                    </ul>
+                </div>
+                <div class="jalur-card smp">
+                    <h3>SMP (Sekolah Menengah Pertama)</h3>
+                    <ul>
+                        <li><span class="jalur-name">Zonasi:</span> <span class="jalur-quota">Min. 40%</span></li>
+                        <li><span class="jalur-name">Afirmasi:</span> <span class="jalur-quota">Min. 20%</span></li>
+                        <li><span class="jalur-name">Mutasi:</span> <span class="jalur-quota">Max. 5%</span></li>
+                        <li><span class="jalur-name">Prestasi:</span> <span class="jalur-quota">Min. 25%</span></li>
+                    </ul>
+                </div>
+                <div class="jalur-card sma">
+                    <h3>SMA (Sekolah Menengah Atas)</h3>
+                    <ul>
+                        <li><span class="jalur-name">Zonasi:</span> <span class="jalur-quota">Min. 30%</span></li>
+                        <li><span class="jalur-name">Afirmasi:</span> <span class="jalur-quota">Min. 30%</span></li>
+                        <li><span class="jalur-name">Mutasi:</span> <span class="jalur-quota">Max. 5%</span></li>
+                        <li><span class="jalur-name">Prestasi:</span> <span class="jalur-quota">Min. 30%</span></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="note">**Catatan:** Sisa kuota di luar minimum/maksimum yang ditentukan bersifat fleksibel.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Opsional: Hapus fungsi Scroll Spy dari script.js jika tidak diperlukan di halaman terpisah
+    </script>
+</body>
+</html>

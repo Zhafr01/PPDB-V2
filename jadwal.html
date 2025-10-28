@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal PPDB - PPDB V.2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER (Ganti class 'active' ke Jadwal) -->
+    <header>
+        <!-- Kontainer Utama Header: Menyatukan Logo dan Navigasi -->
+        <div class="header-main container">
+            <div class="logo-area"> 
+                <h1><a href="index.html">PPDB V.2.0</a></h1>
+                <p>Sistem Informasi PPDB [Nama Kota/Dinas]</p>
+            </div>
+            
+            <nav>
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="info-jalur.html">Info Jalur</a></li>
+                    <li><a href="daftar-sekolah.html">Daftar Sekolah</a></li>
+                    <li><a href="jadwal.html" class="active">Jadwal</a></li>
+                    <li><a href="hasil-seleksi.html">Hasil Seleksi</a></li>
+                    <li><a href="login-operator.html">Login Operator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Konten Khusus Halaman Jadwal -->
+        <section class="page-content container">
+            <h2>🗓️ Jadwal Pelaksanaan PPDB 2024/2025</h2>
+            <p class="subtitle">Catat tanggal-tanggal penting agar tidak terlewat. Semua waktu dalam WIB.</p>
+            
+            <ul class="timeline">
+                <!-- Tahap 1 -->
+                <li>
+                    <div class="timeline-content">
+                        <h4>1. Sosialisasi & Pengumuman</h4>
+                        <p>1 - 15 Mei 2024</p>
+                        <small>Informasi detail jalur, kuota, dan persyaratan.</small>
+                    </div>
+                </li>
+                <!-- Tahap 2 -->
+                <li>
+                    <div class="timeline-content">
+                        <h4>2. Pendaftaran Online & Input Data</h4>
+                        <p>20 - 25 Mei 2024 (Pukul 08:00 - 16:00)</p>
+                        <small>Pengisian formulir pendaftaran dan unggah dokumen.</small>
+                    </div>
+                </li>
+                <!-- Tahap 3 -->
+                <li>
+                    <div class="timeline-content">
+                        <h4>3. Verifikasi Dokumen & Data</h4>
+                        <p>26 - 30 Mei 2024</p>
+                        <small>Proses verifikasi oleh operator sekolah dan dinas.</small>
+                    </div>
+                </li>
+                <!-- Tahap 4 -->
+                <li>
+                    <div class="timeline-content">
+                        <h4>4. Pengumuman Hasil Seleksi</h4>
+                        <p>10 Juni 2024 (Pukul 10:00 WIB)</p>
+                        <small>Hasil seleksi dapat diakses di halaman Hasil Seleksi.</small>
+                    </div>
+                </li>
+                <!-- Tahap 5 -->
+                <li>
+                    <div class="timeline-content">
+                        <h4>5. Daftar Ulang</h4>
+                        <p>11 - 15 Juni 2024</p>
+                        <small>Wajib dilakukan bagi peserta yang diterima.</small>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- FOOTER (Sama untuk semua halaman) -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PPDB V.2.0 - [Nama Kota/Dinas Pendidikan]. Hak Cipta Dilindungi.</p>
+            <div class="footer-links">
+                <a href="#">FAQ</a> | <a href="#">Kontak Kami</a> | <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
